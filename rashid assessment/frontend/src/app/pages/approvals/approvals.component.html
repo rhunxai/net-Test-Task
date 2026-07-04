@@ -1,0 +1,64 @@
+<div class="card">
+  <div class="header">
+    <h3>Pending Leave Requests</h3>
+    <div class="bulk-actions">
+      <button
+        pButton
+        type="button"
+        label="Approve Selected"
+        icon="pi pi-check"
+        class="p-button-success p-button-sm"
+        [disabled]="!selected.length"
+        (click)="bulkApprove()"
+      ></button>
+      <button
+        pButton
+        type="button"
+        label="Reject Selected"
+        icon="pi pi-times"
+        class="p-button-danger p-button-sm"
+        [disabled]="!selected.length"
+        (click)="bulkReject()"
+      ></button>
+    </div>
+  </div>
+
+  <p-table [value]="requests" [(selection)]="selected" dataKey="id">
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 3rem"><p-tableHeaderCheckbox></p-tableHeaderCheckbox></th>
+        <th>Employee</th>
+        <th>Leave Type</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Days</th>
+        <th>Reason</th>
+        <th>Rejection Comment</th>
+        <th></th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-request>
+      <tr>
+        <td><p-tableCheckbox [value]="request"></p-tableCheckbox></td>
+        <td>{{ request.employeeName }}</td>
+        <td>{{ request.leaveTypeName }}</td>
+        <td>{{ request.startDate | date: 'mediumDate' }}</td>
+        <td>{{ request.endDate | date: 'mediumDate' }}</td>
+        <td>{{ request.daysRequested }}</td>
+        <td>{{ request.reason }}</td>
+        <td>
+          <input pInputText type="text" placeholder="Optional" [(ngModel)]="rejectionComments[request.id]" />
+        </td>
+        <td class="row-actions">
+          <button pButton type="button" icon="pi pi-check" class="p-button-success p-button-sm" (click)="approve(request)"></button>
+          <button pButton type="button" icon="pi pi-times" class="p-button-danger p-button-sm" (click)="reject(request)"></button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="9">No pending requests.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

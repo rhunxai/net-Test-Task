@@ -1,0 +1,79 @@
+<div class="grid">
+  <div class="card summary-card">
+    <h3>Total Leave Balance</h3>
+    <div class="summary-number">{{ totalRemainingDays }}</div>
+    <div class="summary-caption">days remaining across all leave types</div>
+  </div>
+
+  <app-leave-balance-widget [balances]="balances"></app-leave-balance-widget>
+</div>
+
+<div class="card requests-card">
+  <div class="requests-header">
+    <h3>My Leave Requests</h3>
+    <button pButton type="button" label="Export CSV" icon="pi pi-download" (click)="exportCsv()"></button>
+  </div>
+
+  <div class="filters">
+    <p-select
+      [options]="statusOptions"
+      optionLabel="label"
+      optionValue="value"
+      [(ngModel)]="filterStatus"
+      (ngModelChange)="loadRequests()"
+      placeholder="Status"
+    ></p-select>
+
+    <p-select
+      [options]="leaveTypes"
+      optionLabel="name"
+      optionValue="id"
+      [(ngModel)]="filterLeaveTypeId"
+      (ngModelChange)="loadRequests()"
+      placeholder="Leave type"
+      [showClear]="true"
+    ></p-select>
+
+    <p-datepicker [(ngModel)]="filterFrom" (ngModelChange)="loadRequests()" placeholder="From date" [showIcon]="true"></p-datepicker>
+    <p-datepicker [(ngModel)]="filterTo" (ngModelChange)="loadRequests()" placeholder="To date" [showIcon]="true"></p-datepicker>
+  </div>
+
+  <p-table [value]="requests" [paginator]="true" [rows]="10" sortField="createdAt" [sortOrder]="-1">
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="leaveTypeName">Leave Type <p-sortIcon field="leaveTypeName"></p-sortIcon></th>
+        <th pSortableColumn="startDate">Start <p-sortIcon field="startDate"></p-sortIcon></th>
+        <th pSortableColumn="endDate">End <p-sortIcon field="endDate"></p-sortIcon></th>
+        <th pSortableColumn="daysRequested">Days <p-sortIcon field="daysRequested"></p-sortIcon></th>
+        <th pSortableColumn="status">Status <p-sortIcon field="status"></p-sortIcon></th>
+        <th>Reason</th>
+        <th></th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-request>
+      <tr>
+        <td>{{ request.leaveTypeName }}</td>
+        <td>{{ request.startDate | date: 'mediumDate' }}</td>
+        <td>{{ request.endDate | date: 'mediumDate' }}</td>
+        <td>{{ request.daysRequested }}</td>
+        <td><p-tag [value]="request.status" [severity]="statusSeverity(request.status)"></p-tag></td>
+        <td>{{ request.reason }}</td>
+        <td>
+          <button
+            *ngIf="canCancel(request)"
+            pButton
+            type="button"
+            label="Cancel"
+            class="p-button-text p-button-sm"
+            (click)="cancel(request)"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="7">No leave requests match these filters.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

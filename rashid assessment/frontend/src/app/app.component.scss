@@ -1,0 +1,51 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.75rem 1.5rem;
+  background: #1e293b;
+  color: white;
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.links {
+  display: flex;
+  gap: 1.25rem;
+  flex: 1;
+
+  a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.95rem;
+
+    &:hover {
+      color: white;
+    }
+
+    &.active {
+      color: white;
+      font-weight: 600;
+    }
+  }
+}
+
+.employee-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  label {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+  }
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}

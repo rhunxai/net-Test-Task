@@ -1,0 +1,41 @@
+<div class="card form-card">
+  <h3>Apply for Leave</h3>
+
+  <div class="field">
+    <label>Leave Type</label>
+    <p-select
+      [options]="leaveTypes"
+      optionLabel="name"
+      optionValue="id"
+      [(ngModel)]="leaveTypeId"
+      (ngModelChange)="onFieldChange()"
+      placeholder="Select a leave type"
+    ></p-select>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label>Start Date</label>
+      <p-datepicker [(ngModel)]="startDate" (ngModelChange)="onFieldChange()" [showIcon]="true"></p-datepicker>
+    </div>
+    <div class="field">
+      <label>End Date</label>
+      <p-datepicker [(ngModel)]="endDate" (ngModelChange)="onFieldChange()" [showIcon]="true"></p-datepicker>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Reason</label>
+    <textarea pTextarea rows="4" [(ngModel)]="reason" (ngModelChange)="onFieldChange()" placeholder="Why are you requesting this leave?"></textarea>
+  </div>
+
+  <div class="info-line" *ngIf="estimatedDays > 0">
+    This request covers <strong>{{ estimatedDays }}</strong> weekday(s).
+  </div>
+
+  <div class="warning" *ngIf="lowBalanceWarning">
+    {{ lowBalanceWarning }}
+  </div>
+
+  <button pButton type="button" label="Submit Request" [disabled]="submitting" (click)="submit()"></button>
+</div>

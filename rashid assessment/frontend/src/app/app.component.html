@@ -1,0 +1,29 @@
+<p-toast></p-toast>
+
+<header class="topbar">
+  <div class="brand">HR Leaves</div>
+
+  <nav class="links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+    <a routerLink="/apply-leave" routerLinkActive="active">Apply for Leave</a>
+    <a routerLink="/approvals" routerLinkActive="active">Approvals</a>
+    <a routerLink="/leave-types" routerLinkActive="active">Leave Types (HR)</a>
+  </nav>
+
+  <div class="employee-switch">
+    <label for="employeePicker">Viewing as</label>
+    <p-select
+      inputId="employeePicker"
+      [options]="employees"
+      optionLabel="fullName"
+      optionValue="id"
+      [ngModel]="currentEmployee.employeeId()"
+      (ngModelChange)="onEmployeeChange($event)"
+      placeholder="Select employee"
+    ></p-select>
+  </div>
+</header>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
